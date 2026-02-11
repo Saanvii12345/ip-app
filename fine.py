@@ -5,14 +5,11 @@ app = Flask(__name__)
 
 @app.route("/")
 def home():
-    # Get Visitor IP
-    visitor_ip = request.headers.get("X-Forwarded-For",request.remote_addr)
-    if ',' in visitor_ip:
-        visitor_ip=visitor_ip.split(',')[0]
-
-    # Optional: Get Server IP
+    
+    
+   # Get Server IP
     hostname = socket.gethostname()
-    server_ip = socket.gethostbyname(hostname)
+    visitor_ip = socket.gethostbyname(hostname)
 
     # Device detection
     ua = request.headers.get("User-Agent", "")
@@ -24,7 +21,7 @@ def home():
     else:
         device = "PC"
 
-    return f"Visitor IP: {visitor_ip} | Server IP: {server_ip} | Device: {device}"
+    return f"Visitor IP: {visitor_ip} | Device: {device}"
 
 if __name__ == "__main__":
     app.run(debug=True)
